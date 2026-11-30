@@ -91,8 +91,14 @@
       "matchDatasources": ["docker"],
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.?(?<build>\\d+)?.*?-ls(?<revision>\\d+)$",
       "matchPackageNames": [
-        "/^ghcr\\.io\\/linuxserver\\/(sonarr|radarr|plex)$/"
+        "/^ghcr\\.io\\/linuxserver\\/(lidarr|sonarr|radarr|plex)$/"
       ]
+    },
+    {
+      "description": "Exclude Sonarr builds published before LinuxServer reset the build counter for 4.0.20.3014.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/linuxserver/sonarr"],
+      "allowedVersions": "!/^v?4\\.0\\.20\\.3014-ls32[5-9]$/"
     },
     {
       "matchDatasources": ["docker"],
