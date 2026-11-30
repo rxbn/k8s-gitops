@@ -69,7 +69,8 @@
   ],
   "kubernetes": {
     "managerFilePatterns": [
-      "/(apps|base|infra)\\/(.+\\/)*(deployment|daemonset|statefulset|cronjob)\\.yaml$/"
+      "/(apps|base|infra)\\/(.+\\/)*(deployment|daemonset|statefulset|cronjob|prebackuppod)\\.yaml$/",
+      "/^apps\\/gitlab\\/gitlab\\/gitlab\\/helmrelease\\.yaml$/"
     ]
   },
   "flux": {
@@ -99,6 +100,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/linuxserver/sonarr"],
       "allowedVersions": "!/^v?4\\.0\\.20\\.3014-ls32[5-9]$/"
+    },
+    {
+      "description": "Track Keycloak's numbered container rebuilds as well as application releases.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["quay.io/keycloak/keycloak"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$"
     },
     {
       "matchDatasources": ["docker"],
