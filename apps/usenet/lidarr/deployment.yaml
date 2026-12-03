@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: lidarr
-          image: ghcr.io/linuxserver/lidarr:3.1.6.5079-ls50
+          image: ghcr.io/linuxserver/lidarr:3.1.6.5079-ls51
           env:
             - name: PGID
               value: "2000"
