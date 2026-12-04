@@ -6,7 +6,6 @@ resources:
   - helmrelease.yaml
   - secret.yaml
   - httproute.yaml
-  - scrub-window-cronjobs.yaml
   - scrub-window-rbac.yaml
 configMapGenerator:
   - name: garage-scrub-window
