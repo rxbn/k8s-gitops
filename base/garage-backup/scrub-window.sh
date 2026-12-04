@@ -7,8 +7,33 @@ case "${1:-}" in
   *) echo "Usage: $0 pause|resume" >&2; exit 1 ;;
 esac
 
+# Use the projected service-account credentials explicitly, without copying
+# the token or relying on kubectl's environment-based in-cluster discovery.
+umask 077
+cat > /tmp/scrub-window-kubeconfig <<'KUBECONFIG'
+apiVersion: v1
+kind: Config
+clusters:
+  - name: cluster
+    cluster:
+      server: https://kubernetes.default.svc
+      certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+users:
+  - name: service-account
+    user:
+      tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+contexts:
+  - name: scrub-window
+    context:
+      cluster: cluster
+      user: service-account
+      namespace: garage-backup
+current-context: scrub-window
+KUBECONFIG
+
 garage() {
-  kubectl --request-timeout=10s --namespace=garage-backup \
+  kubectl --kubeconfig=/tmp/scrub-window-kubeconfig \
+    --request-timeout=10s --namespace=garage-backup \
     exec garage-backup-0 --container=garage -- /garage "$@"
 }
 
