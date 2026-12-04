@@ -6,3 +6,12 @@ resources:
   - helmrelease.yaml
   - secret.yaml
   - httproute.yaml
+  - scrub-window-cronjobs.yaml
+  - scrub-window-rbac.yaml
+configMapGenerator:
+  - name: garage-scrub-window
+    files:
+      - scrub-window.sh
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/substitute: disabled

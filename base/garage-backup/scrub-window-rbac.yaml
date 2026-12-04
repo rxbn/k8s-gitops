@@ -1,0 +1,32 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: garage-scrub-window
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: garage-scrub-window
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    resourceNames: [garage-backup-0]
+    verbs: [get]
+  - apiGroups: [""]
+    resources: [pods/exec]
+    resourceNames: [garage-backup-0]
+    verbs: [get, create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: garage-scrub-window
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: garage-scrub-window
+subjects:
+  - kind: ServiceAccount
+    name: garage-scrub-window
+    namespace: garage-backup
