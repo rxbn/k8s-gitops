@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: radarr
-          image: ghcr.io/linuxserver/radarr:7.0.3.10918-ls329
+          image: ghcr.io/linuxserver/radarr:7.0.3.10918-ls330
           env:
             - name: PGID
               value: "2000"
