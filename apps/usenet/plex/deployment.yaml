@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: plex
-          image: ghcr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls336
+          image: ghcr.io/linuxserver/plex:1.43.6.11212-fa660d0cd-ls337
           env:
             - name: PGID
               value: "2000"
